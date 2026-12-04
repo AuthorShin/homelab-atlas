@@ -1,6 +1,6 @@
 # Custom CSS guide
 
-Theme CSS is plain CSS stored with each theme in the project under **Diagram settings → Manage themes → Edit**. Only the active theme's CSS is applied. It affects the editor and the dashboard, and is not written into exported SVG or PNG files. The page allows inline styles so your rules can take effect.
+Theme CSS is plain CSS stored with each theme in the project under **Diagram settings → Manage themes → Edit**. Only the active theme's CSS is applied. It affects the editor, the dashboard, and exported SVG and PNG files: exports embed a sanitized copy of the active theme's CSS so cards, chips, and other SVG elements keep their styling. Rules using `@import`, external `url(...)`, or script-like content are omitted from exports. The page allows inline styles so your rules can take effect.
 
 ## How it is applied
 
@@ -185,6 +185,6 @@ The built-in rule uses `stroke: var(--diagram-accent)` and `stroke-width: 2.5`, 
 - CSS is limited to 20,000 characters per theme and 120,000 across all themes.
 - Only CSS text is injected; scripts and HTML are not accepted.
 - Content-Security-Policy still blocks remote scripts, frames, and external stylesheets. Use inline rules and same-origin or `data:` images only.
-- Custom CSS cannot reach into exported SVG/PNG files. Those exports contain only the diagram markup, without links, favicons, app branding, or CSS. Today's theme background image is drawn into the exported SVG when its **Background placement** includes the diagram, but CSS is not.
+- Custom CSS is embedded into exported SVG files from the active theme, so SVG and PNG exports keep the same card and chip styling as the live diagram. `@import`, external `url(...)`, and script-like rules are omitted for safety. Links, favicons, and app branding remain live-page only. Today's theme background image is drawn into the exported SVG when its **Background placement** includes the diagram.
 
 If a rule appears to do nothing, check the selector in your browser's element inspector and confirm you are editing the project you have open. If a rule breaks the layout, remove it or use undo (`Ctrl/Cmd+Z`) to restore the previous CSS text.

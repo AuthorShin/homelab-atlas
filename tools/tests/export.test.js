@@ -193,6 +193,30 @@ test('favicons are project metadata and never appear in exports', () => {
   assert.equal(sanitizeExportProject(project).favicon, PNG);
 });
 
+test('exports embed the active theme CSS so styled cards survive SVG and PNG export', () => {
+  const project = sampleProject();
+  project.themes[0].css = 'g[data-network] > rect:first-of-type { fill: rgba(255,0,0,.5); }';
+  const snapshot = createExportSnapshot(project);
+  assert.match(snapshot.svg, /<style><!\[CDATA\[g\[data-network\]/u);
+  assert.match(snapshot.svg, /rgba\(255,0,0,\.5\)/u);
+  assert.doesNotMatch(renderProject(project), /<style/u, 'live render must stay style-free');
+});
+
+test('exports omit unsafe theme CSS', () => {
+  const project = sampleProject();
+  for (const css of [
+    '@import "https://example.test/a.css";',
+    '</style><script>alert(1)</script>',
+    'a { background: url(https://example.test/x.png); }',
+    'a { content: "]]>"; }',
+  ]) {
+    project.themes[0].css = css;
+    const svg = createExportSnapshot(project).svg;
+    assert.doesNotMatch(svg, /<style/u);
+    assert.doesNotMatch(svg, /@import|<script|example\.test/iu);
+  }
+});
+
 test('export snapshots capture SVG, filename, and options together', () => {
   const project = sampleProject();
   project.title = 'Original 10.0.0.2';

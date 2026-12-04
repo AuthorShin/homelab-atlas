@@ -868,7 +868,7 @@ $('#template-grid').addEventListener('click', event => {
     const id = uid('dev');
     change(candidate => {
       candidate.devices.push({
-        id, name: template.name, role: template.name, icon: template.icon, accent: template.accent, network: 'Main', hardware: [],
+        id, name: template.name, role: template.name, icon: template.icon, accent: template.accent, network: 'Main', iconSize: 42, hardware: [],
         groups: [{ id: uid('grp'), name: 'Services', logo: '', sideBySide: false, iconSize: 28, services: template.services.map(([logo, name]) => ({ id: uid('svc'), logo, name, count: 1, link: '', iconSize: 28, showName: true })) }],
       });
     }, { select: id });

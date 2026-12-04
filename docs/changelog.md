@@ -2,6 +2,16 @@
 
 This file lists the notable changes in each Homelab Atlas release.
 
+## [0.23.5] - 2026-12-04
+
+### Added
+
+- SVG and PNG exports now embed the active theme's custom CSS, so cards, VLAN chips, and other styled SVG elements keep the same look as the live diagram. Unsafe rules (`@import`, external `url(...)`, script-like content) are omitted.
+
+### Fixed
+
+- Adding a device from **+ Add** no longer fails with "Device icon size must be 16–64." New template devices now include the required default icon size.
+
 ## [0.23.3] - 2026-12-04
 
 ### Changed
@@ -416,3 +426,4 @@ This file lists the notable changes in each Homelab Atlas release.
 [0.23.1]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.1
 [0.23.2]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.2
 [0.23.3]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.3
+[0.23.5]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.5

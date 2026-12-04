@@ -103,13 +103,13 @@ Schema-5 projects came in two variants: upstream projects with discovery data an
 
 ## Custom logos
 
-Custom logo IDs start with `custom-` and use the same safe ASCII ID characters, with a total limit of 64 characters. Labels are trimmed, nonempty text up to 120 characters. `background` is `none`, `light`, or `dark`. `dataUrl` is a PNG or SVG upload reference, a canonical `data:image/png;base64,...` value, or a self-contained `data:image/svg+xml;base64,...` value. Uploaded logos are stored as SVG. Remote URLs, blob URLs, nested SVG data URLs, extra fields, duplicates, and IDs colliding with catalog or project records are rejected.
+Custom logo IDs start with `custom-` and use the same safe ASCII ID characters, with a total limit of 64 characters. Labels are trimmed, nonempty text up to 120 characters. `background` is `none`, `light`, or `dark`. `dataUrl` is a PNG or SVG upload reference, a canonical `data:image/png;base64,...` value, or a self-contained `data:image/svg+xml;base64,...` value. Uploaded logos are stored in their original format. Remote URLs, blob URLs, nested SVG data URLs, extra fields, duplicates, and IDs colliding with catalog or project records are rejected.
 
 ## Favicon
 
 The optional project favicon is uploaded from **Diagram settings → Diagram appearance → Project tab icon → Upload tab icon**. Atlas accepts PNG, JPG, WebP, SVG, or ICO files up to 2 MB, 4096px per side, and 16 million pixels. It converts the image to a square PNG with a maximum side of 128px and uploads it. Leave the field empty to use the default Atlas mark. The project favicon is shown in the editor and dashboard browser tabs when no app logo is saved, is part of the project ZIP, and is never rendered into SVG or PNG diagrams.
 
-App branding is part of this schema. **Diagram settings → App branding** stores the app name, optional tab title, and app logo reference in the project's `branding` object. It travels with project ZIPs, project imports, and the autosaved default. Service links, favicons, branding, and theme CSS are excluded from SVG and PNG exports; today's theme background is drawn into the exported SVG.
+App branding is part of this schema. **Diagram settings → App branding** stores the app name, optional tab title, and app logo reference in the project's `branding` object. It travels with project ZIPs, project imports, and the autosaved default. Service links, favicons, and branding are excluded from SVG and PNG exports. Sanitized theme CSS and today's theme background are embedded in the exported SVG, so PNG exports keep them too.
 
 ## IDs and references
 

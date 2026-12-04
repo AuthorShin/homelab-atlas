@@ -1,4 +1,4 @@
-import { renderProject, validateProject } from './model.js';
+import { effectiveAppearance, renderProject, validateProject } from './model.js';
 
 export const HIDDEN_TEXT = '[hidden]';
 export const EXPORT_LIMITS = { terms: 30, termLength: 120, inputLength: 3660 };
@@ -156,13 +156,27 @@ function exportFilename(title, extension) {
   return `${stem}${extension}`;
 }
 
+function safeExportCss(css) {
+  if (typeof css !== 'string' || !css.trim()) return '';
+  const value = css.trim();
+  if (/<\/?style|<!doctype|<!entity|<script|\son[a-z]+\s*=|<foreignobject|<\?xml-stylesheet|javascript:|@import|\]\]>/iu.test(value)) return '';
+  if (/url\(\s*['"]?\s*(?:https?:|\/\/)/iu.test(value)) return '';
+  return value;
+}
+
+function withExportCss(svg, css) {
+  if (!css) return svg;
+  return svg.replace(/^(<svg[^>]*>)/u, `$1<style><![CDATA[${css}]]></style>`);
+}
+
 export function createExportSnapshot(project, options = {}, extension = '.svg', { validate = true } = {}) {
   if (validate) validateProject(project);
   const normalized = normalizeExportOptions(options);
   const displayProject = sanitizedProject(project, normalized);
   const snapshotOptions = Object.freeze({ hideNetworkDetails: normalized.hideNetworkDetails, terms: Object.freeze([...normalized.terms]) });
+  const svg = renderProject(project, { displayProject, interactive: false, validate: false });
   return Object.freeze({
-    svg: renderProject(project, { displayProject, interactive: false, validate: false }),
+    svg: withExportCss(svg, safeExportCss(effectiveAppearance(project).css)),
     filename: exportFilename(displayProject.title, extension),
     options: snapshotOptions,
   });
