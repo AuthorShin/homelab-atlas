@@ -2,6 +2,12 @@
 
 This file lists the notable changes in each Homelab Atlas release.
 
+## [0.23.6] - 2026-12-04
+
+### Fixed
+
+- Custom CSS in SVG and PNG exports now applies to device cards, network nodes, group panels, and device names as well as VLAN chips. Exports keep the `data-device` and `data-network` hooks that the documented CSS selectors use, without the editor-only click and keyboard behavior.
+
 ## [0.23.5] - 2026-12-04
 
 ### Added
@@ -427,3 +433,4 @@ This file lists the notable changes in each Homelab Atlas release.
 [0.23.2]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.2
 [0.23.3]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.3
 [0.23.5]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.5
+[0.23.6]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.6

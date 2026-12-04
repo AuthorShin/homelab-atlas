@@ -95,7 +95,9 @@ test('every rendered user text field is sanitized without changing the project',
     '172.16.0.8/16', '[2001:db8::8]:443', 'Private group', '8.8.4.4', '00-11-22-33-44-55',
   ]) assert.equal(snapshot.svg.includes(privateText), false, privateText);
   assert.match(snapshot.svg, /aria-label="Lab \[hidden\]"/u);
-  assert.doesNotMatch(snapshot.svg, /data-(?:device|network)=|role="button"|tabindex=/u);
+  assert.match(snapshot.svg, /data-device=/u);
+  assert.match(snapshot.svg, /data-network=/u);
+  assert.doesNotMatch(snapshot.svg, /role="button"|tabindex=/u);
   assert.equal(snapshot.filename, 'lab-hidden.svg');
   assert.equal(JSON.stringify(project), before);
 });
@@ -198,6 +200,8 @@ test('exports embed the active theme CSS so styled cards survive SVG and PNG exp
   project.themes[0].css = 'g[data-network] > rect:first-of-type { fill: rgba(255,0,0,.5); }';
   const snapshot = createExportSnapshot(project);
   assert.match(snapshot.svg, /<style><!\[CDATA\[g\[data-network\]/u);
+  assert.match(snapshot.svg, /data-network="net-internet"/u);
+  assert.match(snapshot.svg, /data-device="dev-storage"/u);
   assert.match(snapshot.svg, /rgba\(255,0,0,\.5\)/u);
   assert.doesNotMatch(renderProject(project), /<style/u, 'live render must stay style-free');
 });

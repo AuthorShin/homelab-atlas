@@ -773,8 +773,8 @@ function renderNetwork(network, logo, box, theme, themeName, customLogos, intera
     const plate = logoPlate(id, themeName, customLogos);
     return `${plate ? `<rect x="${x - 3}" y="${y - 3}" width="${size + 6}" height="${size + 6}" rx="7" fill="${plate}"/>` : ''}<image href="${logoDataUri(id, customLogos)}" x="${x}" y="${y}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid meet"/>`;
   }).join('');
-  const editor = interactive ? ` data-network="${network.id}" role="button" tabindex="0" aria-label="Edit ${escapeXml(network.name)}"` : '';
-  return `<g${editor}><title>${escapeXml(network.name)}</title><rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="10" fill="${theme.card}" stroke="${theme.line}" stroke-opacity=".78"/>${iconBackground}${marks}${name}${kind}</g>`;
+  const hooks = ` data-network="${network.id}"${interactive ? ` role="button" tabindex="0" aria-label="Edit ${escapeXml(network.name)}"` : ''}`;
+  return `<g${hooks}><title>${escapeXml(network.name)}</title><rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="10" fill="${theme.card}" stroke="${theme.line}" stroke-opacity=".78"/>${iconBackground}${marks}${name}${kind}</g>`;
 }
 
 function renderService(service, x, y, width, height, theme, themeName, secondary, customLogos, showName = true) {
@@ -865,8 +865,8 @@ function renderCard(device, box, theme, themeName, customLogos, interactive) {
     }).join('');
     return `<g>${inset}${logo}${groupName}${services}</g>`;
   }).join('');
-  const editor = interactive ? ` data-device="${device.id}" role="button" tabindex="0" aria-label="Edit ${escapeXml(device.name)}"` : '';
-  return `<g${editor}><title>${escapeXml(device.name)}</title><rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="12" fill="${theme.card}" stroke="${theme.line}"/><rect x="${innerX}" y="${box.y + 22}" width="3" height="58" rx="1.5" fill="${device.accent}"/>${iconPlate}<image href="${logoDataUri(device.icon, customLogos)}" x="${box.x + box.w - 25 - iconSize}" y="${box.y + 48 - iconSize / 2}" width="${iconSize}" height="${iconSize}" preserveAspectRatio="xMidYMid meet"/>${role}${name}${network}${hardware}${groups}</g>`;
+  const hooks = ` data-device="${device.id}"${interactive ? ` role="button" tabindex="0" aria-label="Edit ${escapeXml(device.name)}"` : ''}`;
+  return `<g${hooks}><title>${escapeXml(device.name)}</title><rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="12" fill="${theme.card}" stroke="${theme.line}"/><rect x="${innerX}" y="${box.y + 22}" width="3" height="58" rx="1.5" fill="${device.accent}"/>${iconPlate}<image href="${logoDataUri(device.icon, customLogos)}" x="${box.x + box.w - 25 - iconSize}" y="${box.y + 48 - iconSize / 2}" width="${iconSize}" height="${iconSize}" preserveAspectRatio="xMidYMid meet"/>${role}${name}${network}${hardware}${groups}</g>`;
 }
 
 function connectionLines(project, layout, theme) {
