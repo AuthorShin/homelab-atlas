@@ -2,6 +2,12 @@
 
 This file lists the notable changes in each Homelab Atlas release.
 
+## [0.23.8] - 2026-12-24
+
+### Fixed
+
+- Startup is now fully blank until the saved or server default project loads: removed the static "Homelab Atlas" / "Dashboard · Homelab Atlas" browser tab titles and topbar brand name, hid the status dot until status text exists, and replaced the empty favicon link with a blank transparent icon so no default icon is requested or cached first.
+
 ## [0.23.7] - 2026-12-24
 
 ### Fixed
@@ -441,3 +447,4 @@ This file lists the notable changes in each Homelab Atlas release.
 [0.23.5]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.5
 [0.23.6]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.6
 [0.23.7]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.7
+[0.23.8]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.8

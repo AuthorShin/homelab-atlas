@@ -76,6 +76,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 .title-field input:hover, .title-field input:focus { border-color: var(--line); background: var(--field); }
 .status { color: var(--muted); font-size: 11px; white-space: nowrap; }
 .status::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 6px; border-radius: 50%; background: #6fdbad; vertical-align: 1px; }
+.status:empty { display: none; }
 .status.warn { color: #f1c176; } .status.warn::before { background: currentColor; }
 .topbar nav, .history-actions { display: flex; align-items: center; gap: 4px; }
 .topbar nav { margin-left: auto; }

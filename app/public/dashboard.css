@@ -117,6 +117,7 @@ button:focus-visible, a.button:focus-visible { outline: 2px solid var(--accent);
 
 .status { color: var(--muted); font-size: 11px; white-space: nowrap; }
 .status::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 6px; border-radius: 50%; background: #6fdbad; vertical-align: 1px; }
+.status:empty { display: none; }
 .topbar nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 
 .stage {
