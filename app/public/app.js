@@ -272,6 +272,8 @@ function saveProject(force = false) {
 }
 
 async function loadProject() {
+  $('#project-title').value = '';
+  setSaveStatus('');
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const defaultRaw = localStorage.getItem(DEFAULT_PROJECT_STORAGE_KEY);

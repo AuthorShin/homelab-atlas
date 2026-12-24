@@ -2,6 +2,12 @@
 
 This file lists the notable changes in each Homelab Atlas release.
 
+## [0.23.7] - 2026-12-24
+
+### Fixed
+
+- Opening or refreshing the editor or dashboard no longer flashes the example project's "Home Lab" title, a "Saved locally"/"Saved project" status, or the default favicon before your saved or server default project loads. The header, status, and favicon now stay blank until the real project and branding are applied.
+
 ## [0.23.6] - 2026-12-04
 
 ### Fixed
@@ -434,3 +440,4 @@ This file lists the notable changes in each Homelab Atlas release.
 [0.23.3]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.3
 [0.23.5]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.5
 [0.23.6]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.6
+[0.23.7]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.7

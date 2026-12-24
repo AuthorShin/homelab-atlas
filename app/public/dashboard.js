@@ -76,6 +76,9 @@ let renderToken = 0;
 
 async function render() {
   const token = ++renderToken;
+  $('#dashboard-title').textContent = '';
+  $('#dashboard-status').textContent = '';
+  $('#dashboard-notice').hidden = true;
   const decoded = await readStoredProject();
   if (token !== renderToken) return;
   const project = decoded.project;
