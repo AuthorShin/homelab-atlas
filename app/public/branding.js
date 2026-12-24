@@ -69,6 +69,7 @@ export function applyBranding(branding, {
   if (nameNode) nameNode.textContent = normalized.name;
   const mark = documentRef.querySelector?.('[data-brand-mark]');
   if (mark) {
+    mark.classList.toggle('branded', true);
     mark.classList.toggle('has-logo', Boolean(logo));
     mark.style.backgroundImage = logo ? `url("${logo}")` : '';
   }

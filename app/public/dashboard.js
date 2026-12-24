@@ -1,6 +1,7 @@
 import { DEFAULT_BRANDING, applyBranding } from './branding.js';
 import { applyProjectAppearance } from './appearance.js';
-import { renderProject } from './model.js';
+import { effectiveAppearance, renderProject } from './model.js';
+import { hideBootLoader, waitForDiagramAssets } from './loader.js';
 import { DASHBOARD_DEFAULT_KEY, DASHBOARD_STORAGE_KEY, dashboardStats, decodeStoredProject, serviceLinks } from './dashboard-model.js';
 import { resolveStoredProject } from './project-storage.js';
 
@@ -117,6 +118,7 @@ async function render() {
     container.innerHTML = '';
     notice.hidden = false;
     $('#dashboard-notice-text').textContent = `The project could not be drawn: ${error.message}`;
+    hideBootLoader();
     return;
   }
 
@@ -136,6 +138,9 @@ async function render() {
   if (typeof window.scrollTo === 'function') {
     try { window.scrollTo(scroll.x, scroll.y); } catch { /* Some embedded browsers disallow programmatic scrolling. */ }
   }
+  const appearance = effectiveAppearance(project);
+  await waitForDiagramAssets(container, appearance.scope !== 'diagram' ? appearance.background : '');
+  hideBootLoader();
 }
 
 $('#refresh').addEventListener('click', () => {

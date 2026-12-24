@@ -65,6 +65,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 .topbar { position: relative; z-index: 12; display: flex; height: 60px; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid var(--line-soft); background: #141923; }
 .brand { display: flex; align-items: center; gap: 8px; color: var(--text); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .brand-mark { display: grid; width: 18px; height: 18px; grid-template-columns: repeat(3, 4px); align-items: end; gap: 2px; padding: 1px; }
+.brand-mark:not(.branded) { visibility: hidden; }
 .brand-mark i { display: block; border-radius: 2px; background: var(--accent); }
 .brand-mark i:nth-child(1) { height: 8px; } .brand-mark i:nth-child(2) { height: 15px; } .brand-mark i:nth-child(3) { height: 11px; }
 .brand-mark.has-logo { width: 22px; height: 22px; padding: 0; border-radius: 4px; background-position: center; background-repeat: no-repeat; background-size: contain; }

@@ -85,6 +85,7 @@ test('applying branding updates the header, tab icon, and title', () => {
   assert.equal(result.logo, PNG);
   assert.equal(brand.labels['aria-label'], 'Acme Lab editor');
   assert.equal(name.textContent, 'Acme Lab');
+  assert.equal(classes.has('branded'), true);
   assert.equal(classes.has('has-logo'), true);
   assert.equal(mark.style.backgroundImage, `url("${PNG}")`);
   assert.equal(link.type, 'image/png');

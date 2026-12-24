@@ -2,6 +2,16 @@
 
 This file lists the notable changes in each Homelab Atlas release.
 
+## [0.23.9] - 2026-12-24
+
+### Added
+
+- A Windows-style spinning-dots boot overlay now covers the editor and dashboard until the saved/default project, branding, and every diagram and background image have loaded, then fades out smoothly. No "Loading…" text is shown.
+
+### Fixed
+
+- The default three-bar brand mark no longer flashes briefly before a custom app logo is applied. The mark stays hidden until branding resolves, then shows either the custom logo or the default mark.
+
 ## [0.23.8] - 2026-12-24
 
 ### Fixed
@@ -448,3 +458,4 @@ This file lists the notable changes in each Homelab Atlas release.
 [0.23.6]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.6
 [0.23.7]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.7
 [0.23.8]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.8
+[0.23.9]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.9

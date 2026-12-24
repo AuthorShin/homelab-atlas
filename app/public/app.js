@@ -4,6 +4,7 @@ import {
   renderProject, sampleProject, setManualCard, uid, validateProject,
 } from './model.js';
 import { createExportSnapshot } from './export.js';
+import { hideBootLoader, waitForDiagramAssets } from './loader.js';
 import { applyProjectChange, filterInventory, hasStorageConflict, pngDimensions, updateSelection } from './state.js';
 import { CUSTOM_LOGO_LIMITS, validateCustomLogo, verifyCustomLogoDecodes } from './custom-logos.js';
 import { normalizeFaviconUpload } from './favicon.js';
@@ -304,6 +305,10 @@ async function loadProject() {
     setSaveStatus('Not saved — storage unavailable', true);
     toast(`Local project could not be loaded: ${error.message}`);
     render();
+  } finally {
+    const appearance = effectiveAppearance(project);
+    await waitForDiagramAssets($('#preview'), appearance.scope !== 'diagram' ? appearance.background : '');
+    hideBootLoader();
   }
 }
 
