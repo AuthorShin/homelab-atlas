@@ -20,24 +20,6 @@ async function readStoredProject() {
   return resolveStoredProject(raw, defaultRaw);
 }
 
-function noticeText(decoded) {
-  if (decoded.source === 'server-default') return 'Showing the default project saved on this Atlas server.';
-  if (decoded.source === 'sample') {
-    return decoded.serverError
-      ? `The server default could not be loaded (${decoded.serverError.replace(/\.$/, '')}). Showing the example project.`
-      : 'No saved project in this browser and no server default. Showing the example project.';
-  }
-  if (decoded.source === 'default') {
-    return decoded.serverError
-      ? `The server default could not be loaded (${decoded.serverError.replace(/\.$/, '')}). Showing your browser default project.`
-      : 'No saved project in this browser. Showing your browser default project.';
-  }
-  if (decoded.source === 'unavailable') return 'Browser storage is unavailable. Showing the example project.';
-  const detail = String(decoded.error || 'unknown error').replace(/\.$/, '');
-  if (decoded.source === 'default-error') return `The browser default could not be read (${detail}). Showing the example project.`;
-  return `The saved project could not be read (${detail}). Showing the example project.`;
-}
-
 function fitDiagram() {
   const container = $('#diagram');
   const svg = container.querySelector('svg');
@@ -79,7 +61,6 @@ async function render() {
   const token = ++renderToken;
   $('#dashboard-title').textContent = '';
   $('#dashboard-status').textContent = '';
-  $('#dashboard-notice').hidden = true;
   const decoded = await readStoredProject();
   if (token !== renderToken) return;
   const project = decoded.project;
@@ -102,22 +83,13 @@ async function render() {
     : decoded.source === 'sample' ? 'Example project'
     : decoded.source === 'unavailable' ? 'Storage unavailable' : 'Saved project unavailable';
 
-  const notice = $('#dashboard-notice');
-  if (decoded.source === 'saved') {
-    notice.hidden = true;
-  } else {
-    notice.hidden = false;
-    $('#dashboard-notice-text').textContent = noticeText(decoded);
-  }
-
   const container = $('#diagram');
   container.className = `diagram theme-${project.theme}`;
   try {
     container.innerHTML = renderProject(project);
   } catch (error) {
     container.innerHTML = '';
-    notice.hidden = false;
-    $('#dashboard-notice-text').textContent = `The project could not be drawn: ${error.message}`;
+    $('#dashboard-status').textContent = `The project could not be drawn: ${error.message}`;
     hideBootLoader();
     return;
   }

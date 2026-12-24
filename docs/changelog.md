@@ -2,6 +2,12 @@
 
 This file lists the notable changes in each Homelab Atlas release.
 
+## [0.23.10] - 2026-12-24
+
+### Removed
+
+- Removed the dashboard notice banner ("Showing the default project saved on this Atlas server." and similar messages), along with its CSS and selector docs. Draw errors now appear in the dashboard status text instead.
+
 ## [0.23.9] - 2026-12-24
 
 ### Added
@@ -459,3 +465,4 @@ This file lists the notable changes in each Homelab Atlas release.
 [0.23.7]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.7
 [0.23.8]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.8
 [0.23.9]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.9
+[0.23.10]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.10

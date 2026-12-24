@@ -15,6 +15,7 @@ test('HTML shells start blank instead of painting example title, status, brand, 
     assert.doesNotMatch(source, /<span id="dashboard-title"[^>]*>Home Lab<\/span>/u, name);
     assert.doesNotMatch(source, /<span id="save-status"[^>]*>[^<]+<\/span>/u, name);
     assert.doesNotMatch(source, /<span id="dashboard-status"[^>]*>[^<]+<\/span>/u, name);
+    assert.doesNotMatch(source, /id="dashboard-notice"/u, name);
     assert.match(source, /<div id="boot-loader" class="boot-loader"[^>]*><span class="boot-spinner"/u, name);
     assert.match(source, /@keyframes boot-spin/u, name);
     assert.doesNotMatch(source, /boot-loader[^>]*>[^<]*Loading/u, name);

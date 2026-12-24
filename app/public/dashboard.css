@@ -157,27 +157,6 @@ button:focus-visible, a.button:focus-visible { outline: 2px solid var(--accent);
   box-shadow: 0 15px 40px #0009, 0 0 0 1px #ffffff0d;
 }
 
-.dashboard-notice {
-  position: fixed;
-  z-index: 20;
-  top: 72px;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: calc(100% - 24px);
-  padding: 9px 12px;
-  border: 1px solid #75613c;
-  border-radius: 8px;
-  background: #2b261c;
-  color: #f1d9a8;
-  font-size: 12px;
-  box-shadow: 0 12px 40px #0008;
-  transform: translateX(-50%);
-}
-
-.dashboard-notice[hidden] { display: none; }
-.dashboard-notice a { color: #c7d6ff; font-weight: 600; white-space: nowrap; }
 .noscript { margin: 24px; color: var(--muted); }
 .noscript a { color: var(--accent); }
 
@@ -204,7 +183,6 @@ button:focus-visible, a.button:focus-visible { outline: 2px solid var(--accent);
   .topbar nav { gap: 4px; }
   .topbar button, .topbar a.button { padding: 0 6px; }
   #diagram { padding: 20px; }
-  .dashboard-notice { top: 66px; font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }

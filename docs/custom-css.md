@@ -13,7 +13,6 @@ Use stable selectors from the editor and dashboard markup:
 - `#diagram` — the dashboard diagram container
 - `.svg` / `svg` — the rendered diagram
 - `.topbar`, `.brand`, `.inspector`, `.rail` — editor chrome
-- `.dashboard-notice` — dashboard notice banner
 
 Prefer low-specificity rules and avoid `!important` unless you need to override a built-in rule.
 
