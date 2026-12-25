@@ -2,6 +2,13 @@
 
 This file lists the notable changes in each Homelab Atlas release.
 
+## [0.23.11] - 2026-12-25
+
+### Fixed
+
+- Returning to a backgrounded dashboard tab no longer tears down and gradually reloads backgrounds and icons. Visibility and page-show events now compare the stored project and effective theme against the last render and skip the DOM replacement when nothing changed, without hitting `/api/default-project`.
+- When the project or daily theme genuinely changes (or **Refresh** is used), the boot spinner is shown again until all diagram and background images have loaded.
+
 ## [0.23.10] - 2026-12-24
 
 ### Removed
@@ -466,3 +473,4 @@ This file lists the notable changes in each Homelab Atlas release.
 [0.23.8]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.8
 [0.23.9]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.9
 [0.23.10]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.10
+[0.23.11]: https://github.com/AuthorShin/homelab-atlas/releases/tag/v0.23.11

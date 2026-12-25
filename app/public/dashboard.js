@@ -1,8 +1,8 @@
 import { DEFAULT_BRANDING, applyBranding } from './branding.js';
 import { applyProjectAppearance } from './appearance.js';
 import { effectiveAppearance, renderProject } from './model.js';
-import { hideBootLoader, waitForDiagramAssets } from './loader.js';
-import { DASHBOARD_DEFAULT_KEY, DASHBOARD_STORAGE_KEY, dashboardStats, decodeStoredProject, serviceLinks } from './dashboard-model.js';
+import { hideBootLoader, showBootLoader, waitForDiagramAssets } from './loader.js';
+import { DASHBOARD_DEFAULT_KEY, DASHBOARD_STORAGE_KEY, dashboardRenderKey, dashboardStats, decodeStoredProject, serviceLinks } from './dashboard-model.js';
 import { resolveStoredProject } from './project-storage.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -56,14 +56,31 @@ function addServiceLinks(container, project) {
 }
 
 let renderToken = 0;
+let lastRenderKey = '';
 
-async function render() {
+function canSkipRefresh() {
+  try {
+    const snapshot = decodeStoredProject(localStorage.getItem(DASHBOARD_STORAGE_KEY), localStorage.getItem(DASHBOARD_DEFAULT_KEY)).project;
+    return dashboardRenderKey(snapshot) === lastRenderKey && Boolean($('#diagram').querySelector('svg'));
+  } catch {
+    return false;
+  }
+}
+
+async function render({ force = false } = {}) {
   const token = ++renderToken;
-  $('#dashboard-title').textContent = '';
-  $('#dashboard-status').textContent = '';
   const decoded = await readStoredProject();
   if (token !== renderToken) return;
   const project = decoded.project;
+  const key = dashboardRenderKey(project);
+  if (!force && key === lastRenderKey && $('#diagram').querySelector('svg')) {
+    fitDiagram();
+    hideBootLoader();
+    return;
+  }
+  if (lastRenderKey) showBootLoader();
+  $('#dashboard-title').textContent = '';
+  $('#dashboard-status').textContent = '';
   const stats = dashboardStats(project);
   const scroll = { x: window.scrollX, y: window.scrollY };
   applyProjectAppearance(project);
@@ -93,6 +110,7 @@ async function render() {
     hideBootLoader();
     return;
   }
+  lastRenderKey = key;
 
   const svg = container.querySelector('svg');
   if (svg) {
@@ -116,17 +134,17 @@ async function render() {
 }
 
 $('#refresh').addEventListener('click', () => {
-  render();
+  render({ force: true });
 });
 addEventListener('storage', event => {
   if (event.key === DASHBOARD_STORAGE_KEY || event.key === DASHBOARD_DEFAULT_KEY || event.key === null) render();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState !== 'visible') return;
+  if (document.visibilityState !== 'visible' || canSkipRefresh()) return;
   render();
 });
 addEventListener('pageshow', event => {
-  if (!event.persisted) return;
+  if (!event.persisted || canSkipRefresh()) return;
   render();
 });
 if (typeof ResizeObserver === 'function') new ResizeObserver(() => fitDiagram()).observe($('#diagram'));

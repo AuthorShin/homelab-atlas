@@ -31,6 +31,19 @@ export async function waitForDiagramAssets(root = document, background = '') {
   await Promise.all([...sources].map(preload));
 }
 
+export function showBootLoader() {
+  let loader = document.getElementById('boot-loader');
+  if (loader && !loader.classList.contains('done')) return;
+  if (loader) loader.remove();
+  loader = document.createElement('div');
+  loader.id = 'boot-loader';
+  loader.className = 'boot-loader';
+  loader.setAttribute('role', 'status');
+  loader.setAttribute('aria-label', 'Loading');
+  loader.innerHTML = `<span class="boot-spinner" aria-hidden="true">${'<i></i>'.repeat(8)}</span>`;
+  document.body.prepend(loader);
+}
+
 export function hideBootLoader() {
   const loader = document.getElementById('boot-loader');
   if (!loader || loader.classList.contains('done')) return;

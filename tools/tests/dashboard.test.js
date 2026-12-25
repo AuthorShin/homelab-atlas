@@ -2,12 +2,29 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderProject, sampleProject } from '../../app/public/model.js';
 import {
-  DASHBOARD_DEFAULT_KEY, DASHBOARD_STORAGE_KEY, dashboardStats, decodeStoredProject, serviceLinks,
+  DASHBOARD_DEFAULT_KEY, DASHBOARD_STORAGE_KEY, dashboardRenderKey, dashboardStats, decodeStoredProject, serviceLinks,
 } from '../../app/public/dashboard-model.js';
 
 test('dashboard storage aliases the editor project keys', () => {
   assert.equal(DASHBOARD_STORAGE_KEY, 'homelab-atlas.project');
   assert.equal(DASHBOARD_DEFAULT_KEY, 'homelab-atlas.default-project');
+});
+
+test('dashboard render key changes only when project or effective appearance changes', () => {
+  const project = sampleProject();
+  const key = dashboardRenderKey(project);
+  assert.equal(dashboardRenderKey(structuredClone(project)), key);
+  project.themes = [
+    { id: 'theme-a', label: 'A', css: '.a {}', background: 'data:image/png;base64,AAAA', backgroundScope: 'both' },
+    { id: 'theme-b', label: 'B', css: '.b {}', background: 'data:image/png;base64,BBBB', backgroundScope: 'diagram' },
+  ];
+  project.activeTheme = 'theme-a';
+  project.dailyTheme = false;
+  const activeKey = dashboardRenderKey(project);
+  assert.notEqual(activeKey, key);
+  project.dailyTheme = true;
+  assert.notEqual(dashboardRenderKey(project), activeKey);
+  assert.equal(dashboardRenderKey(project), dashboardRenderKey(structuredClone(project)));
 });
 
 test('dashboard stats and links include only valid service addresses', () => {

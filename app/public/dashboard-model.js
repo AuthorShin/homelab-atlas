@@ -1,9 +1,20 @@
-import { isValidLink } from './model.js';
+import { effectiveAppearance, effectiveTheme, isValidLink } from './model.js';
 import { DEFAULT_PROJECT_STORAGE_KEY, decodeStoredProject, PROJECT_STORAGE_KEY } from './project-storage.js';
 
 export { decodeStoredProject };
 export const DASHBOARD_STORAGE_KEY = PROJECT_STORAGE_KEY;
 export const DASHBOARD_DEFAULT_KEY = DEFAULT_PROJECT_STORAGE_KEY;
+
+export function dashboardRenderKey(project) {
+  const appearance = effectiveAppearance(project);
+  return JSON.stringify({
+    project,
+    theme: effectiveTheme(project).id,
+    css: appearance.css,
+    background: appearance.background,
+    scope: appearance.scope,
+  });
+}
 
 export function dashboardStats(project) {
   let services = 0;

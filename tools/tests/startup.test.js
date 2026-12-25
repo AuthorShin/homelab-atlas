@@ -25,3 +25,33 @@ test('HTML shells start blank instead of painting example title, status, brand, 
     assert.match(css, /\.brand-mark:not\(\.branded\)\s*\{\s*visibility:\s*hidden/u, name);
   }
 });
+
+test('boot loader can be shown for later re-renders and hidden once', async () => {
+  const { showBootLoader, hideBootLoader } = await import('../../app/public/loader.js');
+  const original = globalThis.document;
+  const classes = new Set();
+  let element = null;
+  const node = {
+    id: '', className: '', innerHTML: '', attrs: {},
+    classList: { contains: name => classes.has(name), add: name => classes.add(name) },
+    setAttribute: (key, value) => { node.attrs[key] = value; },
+    remove: () => { element = null; },
+  };
+  globalThis.document = {
+    body: { prepend: created => { element = created; } },
+    getElementById: id => (id === 'boot-loader' ? element : null),
+    createElement: () => node,
+  };
+  try {
+    showBootLoader();
+    assert.equal(element, node);
+    assert.equal(node.className, 'boot-loader');
+    assert.equal(node.innerHTML.match(/<i><\/i>/gu).length, 8);
+    showBootLoader();
+    assert.equal(element, node);
+    hideBootLoader();
+    assert.equal(classes.has('done'), true);
+  } finally {
+    globalThis.document = original;
+  }
+});
